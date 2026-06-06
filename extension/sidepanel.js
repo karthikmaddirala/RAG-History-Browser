@@ -1,5 +1,21 @@
 const BACKEND = "http://localhost:8000";
 
+// Trigger a sync immediately when the sidepanel opens
+(async function triggerSync() {
+  const el = document.getElementById("sync-status");
+  el.textContent = "⟳ Syncing history...";
+  el.className = "syncing";
+  try {
+    await fetch(`${BACKEND}/sync`, { method: "POST" });
+    el.textContent = "✓ Sync started";
+    el.className = "done";
+  } catch {
+    el.textContent = "Backend offline — start the server";
+    el.className = "syncing";
+  }
+  setTimeout(() => { el.style.display = "none"; }, 3000);
+})();
+
 function switchTab(which) {
   for (const t of ["chat", "search"]) {
     document.getElementById(`tab-${t}`).classList.toggle("active", t === which);

@@ -1,0 +1,27 @@
+{
+  "version": "3.0",
+  "description": "Eval cases for RAGAS evaluation. ground_truth is a reference answer used for Context Recall — describe what a correct answer should contain, not an exact string match.",
+  "cases": [
+    {
+      "id": "youtube-videos",
+      "query": "YouTube videos I watched recently",
+      "expected_domains": ["youtube.com"],
+      "ground_truth": "The user recently watched YouTube videos. The answer should list specific video titles with their visit dates, all sourced from youtube.com.",
+      "notes": "Domain check makes sense — YouTube content always comes from youtube.com"
+    },
+    {
+      "id": "landrover-search",
+      "query": "Land Rover Autobiography information I searched for",
+      "expected_domains": [],
+      "ground_truth": "The user searched for Land Rover Autobiography information. The answer should mention specific pages about Land Rover Autobiography specifications, pricing, features, or reviews that the user visited, along with their dates.",
+      "notes": "No domain check — results could come from google.com, landrover.com, news sites, forums, etc."
+    },
+    {
+      "id": "ai-engineering",
+      "query": "AI engineering topics and resources I looked at",
+      "expected_domains": [],
+      "ground_truth": "The user browsed AI engineering topics and resources. The answer should mention specific articles, courses, documentation pages, or tools related to AI/ML engineering that the user visited, along with their dates.",
+      "notes": "No domain check — results spread across many domains"
+    }
+  ]
+}

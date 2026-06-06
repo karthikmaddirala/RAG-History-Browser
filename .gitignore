@@ -1,15 +1,40 @@
 __pycache__/
 *.pyc
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# ChromaDB data (never commit vector DBs)
 chroma_data/
 chroma_dev/
 chroma_test/
 chroma_prod/
+
+# Secrets
 .env
 .env.local
+
+# Build artifacts
 *.egg-info/
 dist/
 build/
+
+# MLflow
 mlruns/
 mlflow.db
+
+# Sync state
+scripts/last_sync.json
+
+# OS
 .DS_Store
+Thumbs.db
+
+# JS
 node_modules/
+
+# LLMOps experiment logs
+llmops/experiments.jsonl

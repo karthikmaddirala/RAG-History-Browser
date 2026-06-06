@@ -20,6 +20,19 @@ def query(query_embedding, k, where=None):
         include=["documents", "distances", "metadatas"],
     )
 
+def get_by_filter(where: dict | None):
+    """Fetch all documents matching a metadata filter. Used for listing queries."""
+    kwargs = {"include": ["documents", "metadatas"]}
+    if where:
+        kwargs["where"] = where
+    return collection.get(**kwargs)
+
 def all_documents():
     """Used by bm25_index to rebuild on startup."""
     return collection.get(include=["documents", "metadatas"])
+
+def reset():
+    """Delete and recreate the collection."""
+    global collection
+    _client.delete_collection(name=COLLECTION_NAME)
+    collection = _client.get_or_create_collection(name=COLLECTION_NAME)

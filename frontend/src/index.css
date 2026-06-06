@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #111113;
+  color: #f5f5f5;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(0.6); opacity: 0.3; }
+  50%       { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes ping {
+  0%        { transform: scale(1); opacity: 0.6; }
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Markdown */
+.prose-custom { font-size: 14px; line-height: 1.8; color: #d4d4d8; }
+.prose-custom p { margin-bottom: 0.5em; }
+.prose-custom p:last-child { margin-bottom: 0; }
+.prose-custom ul, .prose-custom ol { padding-left: 1.3em; margin: 0.4em 0; }
+.prose-custom li { margin-bottom: 0.2em; }
+.prose-custom ul { list-style: disc; }
+.prose-custom ol { list-style: decimal; }
+.prose-custom strong { color: #fafafa; font-weight: 600; }
+.prose-custom a { color: #f59e0b; text-decoration: underline; text-underline-offset: 2px; }
+.prose-custom code { font-family: ui-monospace, monospace; font-size: 0.83em; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); padding: 1px 5px; border-radius: 4px; color: #fcd34d; }
+.prose-custom pre { background: #1a1a1d; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px 16px; overflow-x: auto; margin: 0.5em 0; }
+.prose-custom pre code { background: none; border: none; padding: 0; color: #d4d4d8; }
+.prose-custom h1, .prose-custom h2, .prose-custom h3 { color: #fafafa; font-weight: 600; margin: 0.8em 0 0.3em; }
+.prose-custom blockquote { border-left: 3px solid #f59e0b; padding-left: 12px; color: #6b7280; font-style: italic; margin: 0.5em 0; }
+.prose-custom hr { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 0.8em 0; }
+.prose-custom table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+.prose-custom th, .prose-custom td { padding: 7px 12px; border: 1px solid rgba(255,255,255,0.08); text-align: left; }
+.prose-custom th { background: rgba(255,255,255,0.04); color: #fafafa; font-weight: 600; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 10px; }

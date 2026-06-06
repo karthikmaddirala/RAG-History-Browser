@@ -21,7 +21,7 @@ def rebuild():
         return
     _bm25 = BM25Okapi([_tokenize(d) for d in _docs])
 
-def query(text: str, k: int, time_filter: dict | None = None):
+def query(text: str, k: int, time_filter: dict | None = None, domain: str | None = None):
     if _bm25 is None:
         return []
     scores = _bm25.get_scores(_tokenize(text))
@@ -36,6 +36,8 @@ def query(text: str, k: int, time_filter: dict | None = None):
                 continue
             if "$lte" in time_filter and ts > time_filter["$lte"]:
                 continue
+        if domain and meta.get("domain") != domain:
+            continue
         hits.append({"id": _ids[idx], "score": float(score), "metadata": meta})
         if len(hits) >= k:
             break

@@ -9,29 +9,25 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
 
       - name: Install dependencies
-        run: pip install -r backend/requirements.txt pytest
+        run: pip install -r requirements.txt
 
-      - name: Run eval suite
+      - name: Run tests
         env:
           CHROMA_PATH: ./chroma_test
-          EMBEDDING_MODEL: all-MiniLM-L6-v2
-          ENV: test
-        run: cd backend && python -m pytest tests/ -v
+        run: pytest tests/ -v --tb=short
 
-  docker-build:
-    runs-on: ubuntu-latest
-    needs: test
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build Docker image
-        run: docker build -t history-rag:${{ github.sha }} .
+      # NOTE: The LLMOps eval pipeline (llmops/run_eval.py) is NOT run in CI.
+      # It requires your real ChromaDB populated with your Chrome history.
+      # Run it locally before merging a retrieval change:
+      #   python llmops/run_eval.py
+      # If Recall@k or Domain Hit Rate drops vs the last experiment, investigate.
