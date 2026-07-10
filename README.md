@@ -22,6 +22,20 @@ Type a question like *"GitHub repos I visited recently"* or *"what did I search 
 
 The frontend is a dark, animated chat interface: a hero prompt with suggested queries, streaming markdown answers, and a live connection indicator.
 
+## Screenshots
+
+Ask anything about your Chrome history — in plain English:
+
+![History RAG — home](docs/screenshots/ui-home.png)
+
+Grounded answers with real dates, retrieved from your own history:
+
+![History RAG — grounded answer](docs/screenshots/ui-answer.png)
+
+Multi-turn follow-ups — the agent answers from chat memory, no re-search:
+
+![History RAG — follow-up](docs/screenshots/ui-followup.png)
+
 ---
 
 ## Quick start
